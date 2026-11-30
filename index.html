@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nombre del Estudio | Desarrollo & Diseño</title>
+    <title>JBR Studio | Desarrollo & Diseño</title>
     
     <!-- Tailwind CSS vía CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -72,7 +72,174 @@
             </div>
         </section>
 
-        <!-- Aquí agregaremos las secciones de Servicios, Portafolio, Equipo y Contacto -->
+       <!-- Sección: Equipo / Nosotros -->
+        <!-- Sección: Servicios -->
+        <section id="servicios" class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 data-i18n="services_title" class="text-3xl md:text-4xl font-extrabold text-white mb-4">
+                    Nuestros Servicios
+                </h2>
+                <p data-i18n="services_subtitle" class="text-slate-400">
+                    Soluciones completas desde el concepto inicial hasta el producto final listo para lanzar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Servicio 1 -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 hover:border-indigo-500/50 transition">
+                    <div class="w-12 h-12 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="service1_title" class="text-xl font-bold text-white mb-3">Desarrollo & Programación</h3>
+                    <p data-i18n="service1_desc" class="text-sm text-slate-400 leading-relaxed">
+                        Creación de prototipos jugables, sistemas a medida y arquitectura de código limpio, escalable y optimizado.
+                    </p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 hover:border-indigo-500/50 transition">
+                    <div class="w-12 h-12 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="service2_title" class="text-xl font-bold text-white mb-3">Arte 2D / 3D & UI</h3>
+                    <p data-i18n="service2_desc" class="text-sm text-slate-400 leading-relaxed">
+                        Modelado 3D, ilustración, animaciones e interfaces visuales diseñadas para darle identidad propia a tu proyecto.
+                    </p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 hover:border-indigo-500/50 transition">
+                    <div class="w-12 h-12 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="service3_title" class="text-xl font-bold text-white mb-3">Diseño & QA Testing</h3>
+                    <p data-i18n="service3_desc" class="text-sm text-slate-400 leading-relaxed">
+                        Diseño de mecánicas, balance de experiencia de usuario y pruebas de calidad exhaustivas para garantizar entregas sin fallos.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+        <section id="nosotros" class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 data-i18n="team_title" class="text-3xl md:text-4xl font-extrabold text-white mb-4">
+                    Nuestro Equipo
+                </h2>
+                <p data-i18n="team_subtitle" class="text-slate-400">
+                    Especialistas combinando diseño y desarrollo para entregar productos sólidos.
+                </p>
+            </div>
+
+            <!-- Grilla de integrantes (cambia md:grid-cols-3 por md:grid-cols-2 si son dos) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Integrante 1 -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 text-center hover:border-indigo-500/50 transition">
+                    <img src="assets/img/miembro1.webp" alt="Nombre 1" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-2 border-indigo-500/40 bg-slate-800">
+                    <h3 class="text-lg font-bold text-white">Nombre Integrante 1</h3>
+                    <p data-i18n="member1_role" class="text-sm text-indigo-400 font-medium mb-3">Programador / Co-fundador</p>
+                    <p data-i18n="member1_bio" class="text-sm text-slate-400 mb-4">
+                        Especializado en arquitectura de sistemas, jugabilidad y optimización.
+                    </p>
+                    <div class="flex justify-center gap-4 text-xs font-semibold text-slate-300">
+                        <a href="https://github.com/" target="_blank" class="hover:text-indigo-400 transition">GitHub</a>
+                        <a href="https://linkedin.com/" target="_blank" class="hover:text-indigo-400 transition">LinkedIn</a>
+                    </div>
+                </div>
+
+                <!-- Integrante 2 -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 text-center hover:border-indigo-500/50 transition">
+                    <img src="assets/img/miembro2.webp" alt="Nombre 2" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-2 border-indigo-500/40 bg-slate-800">
+                    <h3 class="text-lg font-bold text-white">Nombre Integrante 2</h3>
+                    <p data-i18n="member2_role" class="text-sm text-indigo-400 font-medium mb-3">Artista 2D / 3D</p>
+                    <p data-i18n="member2_bio" class="text-sm text-slate-400 mb-4">
+                        Encargado de la dirección visual, modelado, animaciones e identidad gráfica.
+                    </p>
+                    <div class="flex justify-center gap-4 text-xs font-semibold text-slate-300">
+                        <a href="https://artstation.com/" target="_blank" class="hover:text-indigo-400 transition">Portfolio</a>
+                        <a href="https://linkedin.com/" target="_blank" class="hover:text-indigo-400 transition">LinkedIn</a>
+                    </div>
+                </div>
+
+                <!-- Integrante 3 (borra este bloque si son solo 2 personas) -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 text-center hover:border-indigo-500/50 transition">
+                    <img src="assets/img/miembro3.webp" alt="Nombre 3" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-2 border-indigo-500/40 bg-slate-800">
+                    <h3 class="text-lg font-bold text-white">Nombre Integrante 3</h3>
+                    <p data-i18n="member3_role" class="text-sm text-indigo-400 font-medium mb-3">Game Designer / QA</p>
+                    <p data-i18n="member3_bio" class="text-sm text-slate-400 mb-4">
+                        Diseño de mecánicas, balance, pruebas de calidad y experiencia de usuario.
+                    </p>
+                    <div class="flex justify-center gap-4 text-xs font-semibold text-slate-300">
+                        <a href="https://itch.io/" target="_blank" class="hover:text-indigo-400 transition">Itch.io</a>
+                        <a href="https://linkedin.com/" target="_blank" class="hover:text-indigo-400 transition">LinkedIn</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección: Contacto -->
+        <section id="contacto" class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                
+                <!-- Columna izquierda: Info directa -->
+                <div>
+                    <h2 data-i18n="contact_title" class="text-3xl md:text-4xl font-extrabold text-white mb-4">
+                        Hablemos de tu proyecto
+                    </h2>
+                    <p data-i18n="contact_subtitle" class="text-slate-400 mb-8">
+                        Cuéntanos qué necesitas construir y te responderemos en menos de 24 horas con una propuesta.
+                    </p>
+
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <div>
+                            <span data-i18n="contact_email_label" class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-1">Correo electrónico</span>
+                            <a href="mailto:jbr.greatstudio@gmail.com" class="text-indigo-400 hover:text-indigo-300 font-medium">
+                                jbr.greatstudio@gmail.com
+                            </a>
+                        </div>
+                        <div>
+                            <span data-i18n="contact_availability_label" class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-1">Modalidad</span>
+                            <p data-i18n="contact_availability">100% Remoto — Trabajamos con clientes de todo el mundo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Formulario con Formspree -->
+                <form action="https://formspree.io/f/mvkajwkz" method="POST" class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 md:p-8 space-y-5">
+                    <div>
+                        <label for="name" data-i18n="form_name" class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+                        <input type="text" id="name" name="name" required
+                            class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="email" data-i18n="form_email" class="block text-sm font-medium text-slate-300 mb-2">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="message" data-i18n="form_message" class="block text-sm font-medium text-slate-300 mb-2">Detalles del proyecto</label>
+                        <textarea id="message" name="message" rows="4" required
+                            class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" data-i18n="form_submit"
+                        class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition cursor-pointer">
+                        Enviar mensaje
+                    </button>
+                </form>
+
+            </div>
+        </section>
     </main>
 
     <script src="js/lang.js"></script>
