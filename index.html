@@ -389,5 +389,22 @@
             });
         });
     </script>
+    <script>
+        const slides = document.querySelectorAll(".hero-slide");
+        let currentSlide = 0;
+
+        setInterval(() => {
+            // Oculta la imagen actual
+            slides[currentSlide].classList.remove("opacity-100");
+            slides[currentSlide].classList.add("opacity-0");
+
+            // Pasa a la siguiente (vuelve a 0 al terminar)
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            // Muestra la nueva imagen
+            slides[currentSlide].classList.remove("opacity-0");
+            slides[currentSlide].classList.add("opacity-100");
+        }, 5000); // Cambia cada 5 segundos (5000 ms)
+    </script>
 </body>
 </html>
