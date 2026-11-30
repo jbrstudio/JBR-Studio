@@ -32,7 +32,7 @@ const translations = {
         service2_title: "Arte 2D / 3D & UI",
         service2_desc: "Modelado 3D, ilustración, animaciones e interfaces visuales diseñadas para darle identidad propia a tu proyecto.",
         service3_title: "Diseño & QA Testing",
-        service3_desc: "Diseño de mecánicas, balance de experiencia de usuario y pruebas de calidad exhaustivas para garantizar entregas sin fallos.",
+        service3_desc: "Diseño de mecánicas, balance de experiencia de usuario y pruebas de calidad exhaustivas para garantizar entregas sin fallos."
     },
     en: {
         nav_services: "Services",
@@ -67,7 +67,7 @@ const translations = {
         service2_title: "2D / 3D Art & UI",
         service2_desc: "3D modeling, illustration, animations, and visual interfaces designed to give your project a unique identity.",
         service3_title: "Design & QA Testing",
-        service3_desc: "Mechanics design, user experience balancing, and thorough quality assurance to ensure bug-free deliveries.",
+        service3_desc: "Mechanics design, user experience balancing, and thorough quality assurance to ensure bug-free deliveries."
     }
 };
 
