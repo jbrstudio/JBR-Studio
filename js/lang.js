@@ -34,7 +34,16 @@ const translations = {
         service2_title: "Arte 2D / 3D & UI",
         service2_desc: "Modelado 3D, ilustración, animaciones e interfaces visuales diseñadas para darle identidad propia a tu proyecto.",
         service3_title: "Diseño & QA Testing",
-        service3_desc: "Diseño de mecánicas, balance de experiencia de usuario y pruebas de calidad exhaustivas para garantizar entregas sin fallos."
+        service3_desc: "Diseño de mecánicas, balance de experiencia de usuario y pruebas de calidad exhaustivas para garantizar entregas sin fallos.",
+        portfolio_title: "Nuestro Portafolio",
+        portfolio_subtitle: "Algunos de los proyectos y prototipos que hemos desarrollado como equipo.",
+        proj1_title: "Nombre del Proyecto 1",
+        proj1_desc: "Breve descripción del proyecto, qué rol cumplió el estudio y qué problema resolvió.",
+        proj2_title: "Nombre del Proyecto 2",
+        proj2_desc: "Breve descripción del proyecto, mecánicas principales o dirección artística aplicada.",
+        proj3_title: "Nombre del Proyecto 3",
+        proj3_desc: "Breve descripción del proyecto, herramientas utilizadas y resultado final.",
+        proj_link: "Ver proyecto →"
     },
     en: {
         nav_services: "Services",
@@ -71,7 +80,16 @@ const translations = {
         service2_title: "2D / 3D Art & UI",
         service2_desc: "3D modeling, illustration, animations, and visual interfaces designed to give your project a unique identity.",
         service3_title: "Design & QA Testing",
-        service3_desc: "Mechanics design, user experience balancing, and thorough quality assurance to ensure bug-free deliveries."
+        service3_desc: "Mechanics design, user experience balancing, and thorough quality assurance to ensure bug-free deliveries.",
+        portfolio_title: "Our Portfolio",
+        portfolio_subtitle: "Some of the projects and prototypes we have developed as a team.",
+        proj1_title: "Project Name 1",
+        proj1_desc: "Brief description of the project, the studio's role, and what problem it solved.",
+        proj2_title: "Project Name 2",
+        proj2_desc: "Brief description of the project, core mechanics, or visual direction applied.",
+        proj3_title: "Project Name 3",
+        proj3_desc: "Brief description of the project, tools used, and final result.",
+        proj_link: "View project →"
     }
 };
 
