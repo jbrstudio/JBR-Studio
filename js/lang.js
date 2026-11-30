@@ -43,7 +43,8 @@ const translations = {
         proj2_desc: "Breve descripción del proyecto, mecánicas principales o dirección artística aplicada.",
         proj3_title: "Nombre del Proyecto 3",
         proj3_desc: "Breve descripción del proyecto, herramientas utilizadas y resultado final.",
-        proj_link: "Ver proyecto →"
+        proj_link: "Ver proyecto →",
+        footer_rights: "© 2026 Todos los derechos reservados."
     },
     en: {
         nav_services: "Services",
@@ -89,7 +90,8 @@ const translations = {
         proj2_desc: "Brief description of the project, core mechanics, or visual direction applied.",
         proj3_title: "Project Name 3",
         proj3_desc: "Brief description of the project, tools used, and final result.",
-        proj_link: "View project →"
+        proj_link: "View project →",
+        footer_rights: "© 2026 All rights reserved."
     }
 };
 
