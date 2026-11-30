@@ -84,8 +84,12 @@
         <!-- Hero con fondo personalizado, blur y contraste -->
         <section class="relative overflow-hidden pt-36 pb-24 px-6">
             
-            <!-- Capa 1: Imagen de fondo con blur -->
-            <div class="absolute inset-0 -z-20 bg-[url('assets/img/fondo.webp')] bg-cover bg-center blur-sm scale-105"></div>
+            <!-- Capa 1: Slideshow de fondo con blur -->
+            <div id="hero-slideshow" class="absolute inset-0 -z-20">
+                <div class="hero-slide absolute inset-0 bg-[url('assets/img/fondo1.webp')] bg-cover bg-center blur-sm scale-105 transition-opacity duration-1000 opacity-100"></div>
+                <div class="hero-slide absolute inset-0 bg-[url('assets/img/fondo2.webp')] bg-cover bg-center blur-sm scale-105 transition-opacity duration-1000 opacity-0"></div>
+                <div class="hero-slide absolute inset-0 bg-[url('assets/img/fondo3.webp')] bg-cover bg-center blur-sm scale-105 transition-opacity duration-1000 opacity-0"></div>
+            </div>
             
             <!-- Capa 2: Filtro oscuro + degradado inferior -->
             <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/75 via-slate-950/70 to-slate-950"></div>
