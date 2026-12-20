@@ -28,15 +28,16 @@
     
     <!-- Fuente profesional (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+    
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Fredoka', sans-serif;
             background-color: #F2E8CF;
             color: #111827;
         }
         .font-comic {
-            font-family: 'Archivo Black', sans-serif;
+            font-family: 'Titan One', cursive;
         }
         .comic-shadow {
             box-shadow: 5px 5px 0px #000000;
@@ -65,7 +66,7 @@
         .animate-pop-jump {
             animation: popJump 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* 2. Flotado circular muy sutil (radio de 4px) */
+        /* 2. Flotado circular muy sutil */
         @keyframes floatCircle {
             0%   { transform: translate(0px, -4px); }
             25%  { transform: translate(4px, 0px); }
@@ -85,14 +86,14 @@
     <body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
 
     <!-- Navbar fija estilo cómic -->
-    <header class="fixed top-0 w-full bg-[#F2E8CF]/95 backdrop-blur-md border-b-2 border-black z-50">
+    <header class="fixed top-0 w-full bg-[#F2E8CF]/90 backdrop-blur-sm z-50">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#" class="font-comic text-xl tracking-tight text-black">
+            <a href="#" class="font-comic text-2xl tracking-wide text-black">
                 JBR<span class="text-[#FF2A5F]">STUDIO</span>
             </a>
 
             <!-- Enlaces Desktop -->
-            <nav class="hidden md:flex gap-8 text-sm font-bold text-black">
+            <nav class="hidden md:flex gap-8 text-base font-bold text-black">
                 <a href="#servicios" data-i18n="nav_services" class="hover:text-[#FF2A5F] transition">Servicios</a>
                 <a href="#portafolio" data-i18n="nav_portfolio" class="hover:text-[#FF2A5F] transition">Portafolio</a>
                 <a href="#nosotros" data-i18n="nav_about" class="hover:text-[#FF2A5F] transition">Nosotros</a>
@@ -101,9 +102,9 @@
 
             <!-- Controles derecha -->
             <div class="flex items-center gap-3">
-                <button id="lang-toggle" class="flex items-center gap-1 px-2 py-1 rounded-full bg-white border-2 border-black comic-shadow-sm hover:translate-y-0.5 transition cursor-pointer" aria-label="Cambiar idioma">
-                    <span id="lang-es" class="px-2 py-0.5 text-xs font-extrabold rounded-full transition">ES</span>
-                    <span id="lang-en" class="px-2 py-0.5 text-xs font-extrabold rounded-full transition">EN</span>
+                <button id="lang-toggle" class="flex items-center gap-1 px-2.5 py-1 bg-white border-2 border-black comic-shadow-sm -skew-x-12 hover:translate-y-0.5 transition cursor-pointer" aria-label="Cambiar idioma">
+                    <span id="lang-es" class="skew-x-12 px-2 py-0.5 text-xs font-bold transition">ES</span>
+                    <span id="lang-en" class="skew-x-12 px-2 py-0.5 text-xs font-bold transition">EN</span>
                 </button>
 
                 <button id="mobile-menu-btn" class="md:hidden p-2 text-black focus:outline-none" aria-label="Abrir menú">
@@ -115,7 +116,7 @@
         </div>
 
         <!-- Menú desplegable móvil -->
-        <nav id="mobile-menu" class="hidden md:hidden bg-[#FFE600] border-b-2 border-black px-6 py-4 space-y-3 text-sm font-bold text-black">
+        <nav id="mobile-menu" class="hidden md:hidden bg-[#FFE600] border-y-2 border-black px-6 py-4 space-y-3 text-base font-bold text-black">
             <a href="#servicios" data-i18n="nav_services" class="block py-2 hover:underline">Servicios</a>
             <a href="#portafolio" data-i18n="nav_portfolio" class="block py-2 hover:underline">Portafolio</a>
             <a href="#nosotros" data-i18n="nav_about" class="block py-2 hover:underline">Nosotros</a>
@@ -126,32 +127,36 @@
     <!-- Contenido principal -->
     <main>
         <!-- Hero con fondo personalizado, blur y contraste -->
-        <section class="pt-32 pb-20 px-6 max-w-6xl mx-auto text-center">
-            
-            <!-- Capa 1: Animación de entrada (Pop & Jump) -->
-            <div class="animate-pop-jump inline-block mb-6">
-                <!-- Capa 2: Flotado circular continuo y sutil -->
-                <div class="animate-float-circle">
-                    <!-- Capa 3: Agrandado suave al pasar el cursor -->
-                    <h1 class="font-comic text-6xl sm:text-7xl md:text-8xl tracking-tight text-black drop-shadow-[6px_6px_0px_#FFE600] transition-transform duration-300 ease-out hover:scale-105 cursor-default select-none">
-                        JBR <span class="text-[#FF2A5F]">STUDIO</span>
-                    </h1>
+        <section id="hero-section" class="min-h-[90vh] flex flex-col justify-center items-center pt-20 pb-16 px-6 max-w-6xl mx-auto text-center">
+            <div id="hero-content" class="transition-transform duration-150 ease-out will-change-transform">
+                
+                <!-- Capa 1: Pop & Jump -->
+                <div class="animate-pop-jump inline-block mb-6">
+                    <!-- Capa 2: Flotado circular -->
+                    <div class="animate-float-circle">
+                        <!-- Capa 3: Hover + Título gigante -->
+                        <h1 class="font-comic text-7xl sm:text-8xl md:text-[9.5rem] leading-none tracking-wide text-black drop-shadow-[8px_8px_0px_#FFE600] transition-transform duration-300 ease-out hover:scale-105 cursor-default select-none">
+                            JBR <span class="text-[#FF2A5F]">STUDIO</span>
+                        </h1>
+                    </div>
                 </div>
-            </div>
 
-            <p data-i18n="hero_subtitle" class="text-lg md:text-xl font-bold text-slate-800 max-w-2xl mx-auto mb-10">
-                Somos un estudio independiente enfocado en soluciones a medida, código limpio y resultados medibles.
-            </p>
+                <p data-i18n="hero_subtitle" class="text-xl md:text-2xl font-semibold text-slate-800 max-w-2xl mx-auto mb-10">
+                    Somos un estudio independiente enfocado en soluciones a medida, código limpio y resultados medibles.
+                </p>
 
-            <!-- Aquí irá el Slideshow de GIFs en el próximo paso -->
+                <!-- Aquí irá el Slideshow de GIFs en el próximo paso -->
 
-            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
-                <a href="#contacto" data-i18n="hero_cta" class="px-7 py-3.5 bg-[#FFE600] hover:bg-[#ffea2b] text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
-                    Cotizar proyecto
-                </a>
-                <a href="#portafolio" data-i18n="hero_secondary" class="px-7 py-3.5 bg-[#00E5FF] hover:bg-[#33ecff] text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
-                    Ver trabajos
-                </a>
+                <!-- Botones en forma de rombo inclinado -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-5 mt-8">
+                    <a href="#contacto" class="inline-block px-9 py-4 bg-[#FFE600] hover:bg-[#ffea2b] text-black font-bold text-lg border-2 border-black comic-shadow -skew-x-12 hover:translate-y-0.5 transition">
+                        <span data-i18n="hero_cta" class="inline-block skew-x-12">Cotizar proyecto</span>
+                    </a>
+                    <a href="#portafolio" class="inline-block px-9 py-4 bg-[#00E5FF] hover:bg-[#33ecff] text-black font-bold text-lg border-2 border-black comic-shadow -skew-x-12 hover:translate-y-0.5 transition">
+                        <span data-i18n="hero_secondary" class="inline-block skew-x-12">Ver trabajos</span>
+                    </a>
+                </div>
+
             </div>
         </section>
         <!-- Sección: Portafolio -->
@@ -447,6 +452,20 @@
             slides[currentSlide].classList.remove("opacity-0");
             slides[currentSlide].classList.add("opacity-100");
         }, 5000); // Cambia cada 5 segundos (5000 ms)
+    </script>
+    <script>
+        const heroContent = document.getElementById("hero-content");
+
+        window.addEventListener("scroll", () => {
+            // Calcula cuánto bajó el usuario (hasta 400px)
+            const progress = Math.min(window.scrollY / 400, 1);
+            // Achica suavemente de 1 (100%) hasta 0.78 (78%) y baja un poco la opacidad
+            const scale = 1 - (progress * 0.22);
+            const opacity = 1 - (progress * 0.45);
+
+            heroContent.style.transform = `scale(${scale})`;
+            heroContent.style.opacity = opacity;
+        });
     </script>
 </body>
 </html>
