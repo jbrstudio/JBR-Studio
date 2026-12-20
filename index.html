@@ -141,6 +141,12 @@
                         margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                         opacity 0.35s ease 0.12s;
         }
+        @media (hover: hover) {
+            .portfolio-grid:has(.portfolio-card:hover) .portfolio-card:not(:hover) {
+                opacity: 0.78;
+                scale: 0.98;
+            }
+        }
     </style>
 </head>
 <body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
@@ -245,7 +251,7 @@
             </div>
 
             <!-- Contenedor de burbujas -->
-            <div class="portfolio-grid items-start gap-6 max-w-4xl mx-auto">
+            <div class="portfolio-grid items-start gap-6 max-w-2xl mx-auto">
                 
                 <!-- Proyecto 1 -->
                 <div class="portfolio-card bg-white border-[3px] border-black rounded-[2rem] p-5 comic-shadow cursor-pointer">
@@ -256,7 +262,7 @@
                             <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FFE600] text-black border-2 border-black rounded-full mb-1.5">
                                 Survival
                             </span>
-                            <h3 data-i18n="proj1_title" class="font-comic text-xl text-black leading-tight">
+                            <h3 class="font-comic text-xl text-black leading-tight">
                                 Caronte
                             </h3>
                         </div>
@@ -266,6 +272,9 @@
                     <div class="card-details">
                         <div class="overflow-hidden">
                             <div class="border-t-2 border-dashed border-black/20 pt-4 text-left">
+                                <div class="w-full aspect-video rounded-2xl border-2 border-black overflow-hidden mb-4 bg-slate-200">
+                                    <img src="assets/img/proyecto1.webp" alt="Proyecto 1" class="w-full h-full object-cover">
+                                </div>
                                 <p data-i18n="proj1_desc" class="text-slate-800 font-medium text-base mb-4">
                                     Breve descripción del proyecto, qué rol cumplió el estudio y qué problema resolvió.
                                 </p>
@@ -292,10 +301,10 @@
                         <img src="assets/img/proyecto2.webp" alt="Proyecto 2" class="w-20 h-20 rounded-2xl border-2 border-black object-cover shrink-0 bg-slate-200">
                         <div class="text-left">
                             <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#00E5FF] text-black border-2 border-black rounded-full mb-1.5">
-                                Party Game 2D
+                                Party Game
                             </span>
-                            <h3 data-i18n="proj2_title" class="font-comic text-xl text-black leading-tight">
-                                Nombre del Proyecto 2
+                            <h3 class="font-comic text-xl text-black leading-tight">
+                                Nombre Real de tu Juego
                             </h3>
                         </div>
                     </div>
@@ -304,6 +313,9 @@
                     <div class="card-details">
                         <div class="overflow-hidden">
                             <div class="border-t-2 border-dashed border-black/20 pt-4 text-left">
+                                <div class="w-full aspect-video rounded-2xl border-2 border-black overflow-hidden mb-4 bg-slate-200">
+                                    <img src="assets/img/proyecto1.webp" alt="Proyecto 1" class="w-full h-full object-cover">
+                                </div>
                                 <p data-i18n="proj2_desc" class="text-slate-800 font-medium text-base mb-4">
                                     Breve descripción del proyecto, mecánicas principales o dirección artística aplicada.
                                 </p>
