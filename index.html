@@ -77,16 +77,31 @@
         .animate-float-circle {
             animation: floatCircle 5s ease-in-out infinite;
         }
+        .comic-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            border: 10px solid #111827; /* Grosor y color del marco exterior */
+        }
+        /* Esquinas internas redondeadas con borde fino */
+        .comic-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            box-shadow: 0 0 0 20px #111827;
+        }
     </style>
 </head>
-<body class="bg-[#FFFDF5] text-slate-900 antialiased selection:bg-[#FFD23F] selection:text-black">
+<body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
+    <div class="comic-frame"></div>
 
     <!-- Navbar fija -->
     <!-- Navbar fija (Desktop + Móvil) -->
-    <body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
 
     <!-- Navbar fija estilo cómic -->
-    <header class="fixed top-0 w-full bg-[#F2E8CF]/90 backdrop-blur-sm z-50">
+    <header class="fixed top-[10px] inset-x-[10px] bg-[#F2E8CF]/90 backdrop-blur-sm z-50 rounded-t-[10px]">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="font-comic text-2xl tracking-wide text-black">
                 JBR<span class="text-[#FF2A5F]">STUDIO</span>
@@ -127,8 +142,20 @@
     <!-- Contenido principal -->
     <main>
         <!-- Hero con fondo personalizado, blur y contraste -->
-        <section id="hero-section" class="min-h-[90vh] flex flex-col justify-center items-center pt-20 pb-16 px-6 max-w-6xl mx-auto text-center">
-            <div id="hero-content" class="transition-transform duration-150 ease-out will-change-transform">
+        <section id="hero-section" class="relative w-full min-h-[90vh] flex flex-col justify-center items-center pt-20 pb-16 px-6 text-center overflow-hidden">
+            
+            <!-- Capa 1: Slideshow de GIFs (controla la opacidad general aquí: opacity-35) -->
+            <div id="hero-gif-slideshow" class="absolute inset-0 -z-20 opacity-35 pointer-events-none">
+                <img src="assets/img/gif1.gif" alt="" class="hero-gif absolute inset-0 w-full h-full object-cover blur-[3px] scale-105 transition-opacity duration-700 opacity-100">
+                <img src="assets/img/gif2.gif" alt="" class="hero-gif absolute inset-0 w-full h-full object-cover blur-[3px] scale-105 transition-opacity duration-700 opacity-0">
+                <img src="assets/img/gif3.gif" alt="" class="hero-gif absolute inset-0 w-full h-full object-cover blur-[3px] scale-105 transition-opacity duration-700 opacity-0">
+            </div>
+
+            <!-- Capa 2: Tinte crema suave + degradado inferior para fundir con la siguiente sección -->
+            <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#F2E8CF]/45 via-[#F2E8CF]/30 to-[#F2E8CF] pointer-events-none"></div>
+
+            <!-- Contenido principal (título y botones) -->
+            <div id="hero-content" class="max-w-6xl mx-auto relative z-10 transition-transform duration-150 ease-out will-change-transform">
                 
                 <!-- Capa 1: Pop & Jump -->
                 <div class="animate-pop-jump inline-block mb-6">
@@ -141,11 +168,9 @@
                     </div>
                 </div>
 
-                <p data-i18n="hero_subtitle" class="text-xl md:text-2xl font-semibold text-slate-800 max-w-2xl mx-auto mb-10">
+                <p data-i18n="hero_subtitle" class="text-xl md:text-2xl font-semibold text-slate-900 max-w-2xl mx-auto mb-10">
                     Somos un estudio independiente enfocado en soluciones a medida, código limpio y resultados medibles.
                 </p>
-
-                <!-- Aquí irá el Slideshow de GIFs en el próximo paso -->
 
                 <!-- Botones en forma de rombo inclinado -->
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-5 mt-8">
@@ -437,23 +462,6 @@
         });
     </script>
     <script>
-        const slides = document.querySelectorAll(".hero-slide");
-        let currentSlide = 0;
-
-        setInterval(() => {
-            // Oculta la imagen actual
-            slides[currentSlide].classList.remove("opacity-100");
-            slides[currentSlide].classList.add("opacity-0");
-
-            // Pasa a la siguiente (vuelve a 0 al terminar)
-            currentSlide = (currentSlide + 1) % slides.length;
-
-            // Muestra la nueva imagen
-            slides[currentSlide].classList.remove("opacity-0");
-            slides[currentSlide].classList.add("opacity-100");
-        }, 5000); // Cambia cada 5 segundos (5000 ms)
-    </script>
-    <script>
         const heroContent = document.getElementById("hero-content");
 
         window.addEventListener("scroll", () => {
@@ -466,6 +474,22 @@
             heroContent.style.transform = `scale(${scale})`;
             heroContent.style.opacity = opacity;
         });
+    </script>
+    <script>
+        const heroGifs = document.querySelectorAll(".hero-gif");
+        let currentGif = 0;
+
+        if (heroGifs.length > 1) {
+            setInterval(() => {
+                heroGifs[currentGif].classList.remove("opacity-100");
+                heroGifs[currentGif].classList.add("opacity-0");
+
+                currentGif = (currentGif + 1) % heroGifs.length;
+
+                heroGifs[currentGif].classList.remove("opacity-0");
+                heroGifs[currentGif].classList.add("opacity-100");
+            }, 4000); // Cambia de GIF cada 4 segundos
+        }
     </script>
 </body>
 </html>
