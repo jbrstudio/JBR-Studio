@@ -111,10 +111,10 @@ function updateLanguage(lang) {
 
     // Resaltar el idioma activo en el botón píldora
     if (lang === "es") {
-        spanEs.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white transition";
+        spanEs.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-black text-[#FFD23F] transition";
         spanEn.className = "px-2 py-0.5 text-xs font-bold rounded-full text-slate-400 transition";
     } else {
-        spanEn.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white transition";
+        spanEn.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-black text-[#FFD23F] transition";
         spanEs.className = "px-2 py-0.5 text-xs font-bold rounded-full text-slate-400 transition";
     }
 
