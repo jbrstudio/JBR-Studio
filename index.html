@@ -192,6 +192,43 @@
             opacity: 0.72;
             transform: scale(0.95);
         }
+        /* Despliegue en el mismo lugar para celulares */
+        .team-mobile-details {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease;
+        }
+        .team-card.is-mobile-open .team-mobile-details {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.35s ease 0.1s;
+        }
+
+        @media (min-width: 768px) {
+            .team-mobile-details {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            /* En móvil ocultamos el panel superior para no hacer scroll arriba/abajo */
+            .team-spotlight-wrapper {
+                display: none !important;
+            }
+            /* Tarjetas en columna centrada para que empujen suave al abrirse */
+            .team-card {
+                width: 100%;
+                max-width: 24rem;
+            }
+            .team-card.is-mobile-open {
+                animation-play-state: paused;
+                background-color: #FFFBEB;
+                box-shadow: 7px 7px 0px #000000;
+            }
+        }
     </style>
 </head>
 <body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
@@ -763,6 +800,31 @@
         const spotlightCard = document.getElementById("team-spotlight-card");
         let activeCard = null;
 
+        const isMobile = () => window.innerWidth < 768;
+
+        // Prepara el espacio desplegable interno para móvil en cada tarjeta
+        teamCards.forEach(card => {
+            const mobileWrapper = document.createElement("div");
+            mobileWrapper.className = "team-mobile-details";
+            mobileWrapper.innerHTML = `
+                <div class="overflow-hidden">
+                    <div class="team-mobile-inner border-t-2 border-dashed border-black/20 pt-4 mt-4"></div>
+                </div>
+            `;
+            card.appendChild(mobileWrapper);
+        });
+
+        function fillMobileDetails(card) {
+            const dataEl = card.querySelector(".team-data");
+            const innerEl = card.querySelector(".team-mobile-inner");
+            // Toma solo rol, bio y links (evita repetir el badge y el nombre)
+            const extraContent = Array.from(dataEl.children)
+                .filter(el => !el.matches("span, h4"))
+                .map(el => el.outerHTML)
+                .join("");
+            innerEl.innerHTML = extraContent;
+        }
+
         function openMember(card) {
             if (activeCard === card) return;
             activeCard = card;
@@ -773,7 +835,7 @@
 
             spotlightCard.innerHTML = card.querySelector(".team-data").innerHTML;
             spotlightCard.classList.remove("spotlight-swap");
-            void spotlightCard.offsetWidth; // Reinicia la micro-animación al cambiar de miembro
+            void spotlightCard.offsetWidth;
             spotlightCard.classList.add("spotlight-swap");
 
             spotlightWrapper.classList.add("is-open");
@@ -787,24 +849,37 @@
         }
 
         teamCards.forEach(card => {
+            // En PC: pasar el cursor abre el panel destacado arriba
             card.addEventListener("mouseenter", () => {
-                if (window.matchMedia("(hover: hover)").matches) {
+                if (!isMobile() && window.matchMedia("(hover: hover)").matches) {
                     openMember(card);
                 }
             });
 
-            card.addEventListener("click", () => {
-                if (activeCard === card) {
-                    closeMember();
+            // Al tocar / hacer clic
+            card.addEventListener("click", (e) => {
+                if (e.target.closest("a")) return; // Deja abrir los links normalmente
+
+                if (isMobile()) {
+                    const isAlreadyOpen = card.classList.contains("is-mobile-open");
+                    teamCards.forEach(c => c.classList.remove("is-mobile-open"));
+                    if (!isAlreadyOpen) {
+                        fillMobileDetails(card);
+                        card.classList.add("is-mobile-open");
+                    }
                 } else {
-                    openMember(card);
+                    if (activeCard === card) {
+                        closeMember();
+                    } else {
+                        openMember(card);
+                    }
                 }
             });
         });
 
-        // Se cierra suavemente recién cuando sacas el cursor del bloque entero
+        // En PC: al sacar el cursor del bloque entero, se cierra el panel superior
         teamContainer.addEventListener("mouseleave", () => {
-            if (window.matchMedia("(hover: hover)").matches) {
+            if (!isMobile() && window.matchMedia("(hover: hover)").matches) {
                 closeMember();
             }
         });
