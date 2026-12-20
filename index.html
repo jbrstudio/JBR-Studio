@@ -147,73 +147,50 @@
                 scale: 0.98;
             }
         }
-        /* Burbujas flotantes del Equipo */
-        @keyframes teamPopCenter {
-            0% {
-                transform: translateY(16px) scale(0.92);
-            }
-            65% {
-                transform: translateY(-6px) scale(1.02);
-            }
-            100% {
-                transform: translateY(0) scale(1);
-            }
-        }
-        .team-slot {
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-        }
-        .team-card {
-            width: 11rem; /* Ancho de cubito compacto */
-            animation: bubbleFloat 4.5s ease-in-out infinite;
-            transition: box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        /* Flotado desfasado para los 5 cubitos */
-        .team-slot:nth-child(2) .team-card { animation-delay: -0.9s; }
-        .team-slot:nth-child(3) .team-card { animation-delay: -1.8s; }
-        .team-slot:nth-child(4) .team-card { animation-delay: -2.7s; }
-        .team-slot:nth-child(5) .team-card { animation-delay: -3.6s; }
-
-        /* Estado activo: sube arriba, se centra y se agranda */
-        .team-slot.is-active {
-            order: -1;
-            flex-basis: 100%;
-            display: flex;
-            justify-content: center;
-            margin-bottom: 1rem;
-        }
-        .team-slot.is-active .team-card {
-            width: 100%;
-            max-width: 34rem;
-            animation: teamPopCenter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            box-shadow: 8px 8px 0px #000000;
-        }
-
-        /* Los demás 4 cubitos bajan un poco y se atenúan suavemente */
-        .team-grid.has-active .team-slot:not(.is-active) {
-            transform: translateY(10px) scale(0.93);
-            opacity: 0.82;
-        }
-        .team-grid.has-active .team-slot:not(.is-active):hover {
-            opacity: 1;
-        }
-
-        /* Despliegue suave de la bio y redes */
-        .team-details {
+        /* Equipo: Panel destacado suave + fila de cubitos */
+        .team-spotlight-wrapper {
             display: grid;
             grid-template-rows: 0fr;
             opacity: 0;
-            margin-top: 0;
-            transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                        margin-top 0.4s ease,
-                        opacity 0.25s ease;
+            margin-bottom: 0;
+            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.3s ease;
         }
-        .team-slot.is-active .team-details {
+        .team-spotlight-wrapper.is-open {
             grid-template-rows: 1fr;
             opacity: 1;
-            margin-top: 1rem;
-            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        margin-top 0.45s ease,
-                        opacity 0.35s ease 0.1s;
+            margin-bottom: 1.75rem;
+        }
+        @keyframes spotlightSwap {
+            0%   { opacity: 0.4; transform: translateY(6px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .spotlight-swap {
+            animation: spotlightSwap 0.25s ease-out;
+        }
+
+        .team-card {
+            width: 11rem;
+            animation: bubbleFloat 4.5s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.25s ease;
+        }
+        .team-card:nth-child(2) { animation-delay: -0.9s; }
+        .team-card:nth-child(3) { animation-delay: -1.8s; }
+        .team-card:nth-child(4) { animation-delay: -2.7s; }
+        .team-card:nth-child(5) { animation-delay: -3.6s; }
+
+        .team-card.is-selected {
+            transform: translateY(-4px) scale(1.06);
+            background-color: #FFFBEB;
+            box-shadow: 7px 7px 0px #000000;
+        }
+        .team-row.has-selected .team-card:not(.is-selected) {
+            opacity: 0.72;
+            transform: scale(0.95);
         }
     </style>
 </head>
@@ -484,134 +461,129 @@
             </div>
 
             <!-- 3. Fila horizontal de 5 cubitos flotantes -->
-            <div id="team-grid" class="team-grid flex flex-wrap justify-center items-start gap-4">
+            <!-- 3. Contenedor de Equipo (Spotlight arriba + 5 cubitos abajo) -->
+            <div id="team-container" class="max-w-5xl mx-auto">
 
-                <!-- Miembro 1: Michael -->
-                <div class="team-slot">
-                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-5 comic-shadow text-center cursor-pointer">
+                <!-- Panel central que se despliega suavemente y empuja la fila abajo -->
+                <div id="team-spotlight-wrapper" class="team-spotlight-wrapper">
+                    <div class="overflow-hidden p-2">
+                        <div id="team-spotlight-card" class="bg-white border-[3px] border-black rounded-3xl p-6 md:p-7 comic-shadow max-w-xl mx-auto text-center">
+                            <!-- Se rellena automáticamente con los datos del miembro -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila horizontal de 5 cubitos (hitbox exacto al tamaño de cada caja) -->
+                <div id="team-row" class="team-row flex flex-wrap justify-center items-center gap-4">
+
+                    <!-- Miembro 1: Michael -->
+                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-4 comic-shadow text-center cursor-pointer">
                         <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FFE600] text-black border-2 border-black rounded-full mb-2">
                             Dev / GD / QA
                         </span>
-                        <h4 class="font-comic text-lg text-black leading-tight">Michael Juarez</h4>
+                        <h4 class="font-comic text-base text-black leading-tight">Michael Juarez</h4>
 
-                        <div class="team-details">
-                            <div class="overflow-hidden">
-                                <div class="border-t-2 border-dashed border-black/20 pt-4">
-                                    <p data-i18n="member1_role" class="text-sm font-bold text-[#FF2A5F] mb-2">Programador / Game Designer / QA Tester</p>
-                                    <p data-i18n="member1_bio" class="text-sm text-slate-800 font-medium mb-4">
-                                        Especializado en arquitectura de sistemas, jugabilidad y optimización.
-                                    </p>
-                                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                                        <a href="https://minimikemass.github.io/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">Portfolio</a>
-                                        <a href="https://minimike19.itch.io/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">Itch.io</a>
-                                        <a href="https://www.linkedin.com/in/michael-alexander-juarez/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
-                                        <a href="https://github.com/minimikemass" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">GitHub</a>
-                                    </div>
-                                </div>
+                        <div class="team-data hidden">
+                            <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FFE600] text-black border-2 border-black rounded-full mb-2">Dev / GD / QA</span>
+                            <h4 class="font-comic text-2xl text-black mb-1">Michael Juarez</h4>
+                            <p data-i18n="member1_role" class="text-sm font-bold text-[#FF2A5F] mb-3">Programador / Game Designer / QA Tester</p>
+                            <p data-i18n="member1_bio" class="text-base text-slate-800 font-medium mb-5">
+                                Especializado en arquitectura de sistemas, jugabilidad y optimización.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                                <a href="https://minimikemass.github.io/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">Portfolio</a>
+                                <a href="https://minimike19.itch.io/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">Itch.io</a>
+                                <a href="https://www.linkedin.com/in/michael-alexander-juarez/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
+                                <a href="https://github.com/minimikemass" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FFE600] text-black border-2 border-black rounded-lg transition">GitHub</a>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Miembro 2: Nehuen -->
-                <div class="team-slot">
-                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-5 comic-shadow text-center cursor-pointer">
+                    <!-- Miembro 2: Nehuen -->
+                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-4 comic-shadow text-center cursor-pointer">
                         <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#00E5FF] text-black border-2 border-black rounded-full mb-2">
                             Dev / Arte 3D
                         </span>
-                        <h4 class="font-comic text-lg text-black leading-tight">Nehuen Chiningioli</h4>
+                        <h4 class="font-comic text-base text-black leading-tight">Nehuen Chiningioli</h4>
 
-                        <div class="team-details">
-                            <div class="overflow-hidden">
-                                <div class="border-t-2 border-dashed border-black/20 pt-4">
-                                    <p data-i18n="member2_role" class="text-sm font-bold text-[#FF2A5F] mb-2">Programador / Artista 3D</p>
-                                    <p data-i18n="member2_bio" class="text-sm text-slate-800 font-medium mb-4">
-                                        Encargado de la dirección visual, modelado, animaciones e identidad gráfica.
-                                    </p>
-                                    <!-- Reemplaza estos # con los links reales de Nehuen -->
-                                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                                        <a href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#00E5FF] text-black border-2 border-black rounded-lg transition">Portfolio</a>
-                                        <a href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#00E5FF] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
-                                    </div>
-                                </div>
+                        <div class="team-data hidden">
+                            <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#00E5FF] text-black border-2 border-black rounded-full mb-2">Dev / Arte 3D</span>
+                            <h4 class="font-comic text-2xl text-black mb-1">Nehuen Chiningioli</h4>
+                            <p data-i18n="member2_role" class="text-sm font-bold text-[#FF2A5F] mb-3">Programador / Artista 3D</p>
+                            <p data-i18n="member2_bio" class="text-base text-slate-800 font-medium mb-5">
+                                Encargado de la dirección visual, modelado, animaciones e identidad gráfica.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#00E5FF] text-black border-2 border-black rounded-lg transition">Portfolio</a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#00E5FF] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Miembro 3: Lisandro -->
-                <div class="team-slot">
-                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-5 comic-shadow text-center cursor-pointer">
+                    <!-- Miembro 3: Lisandro -->
+                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-4 comic-shadow text-center cursor-pointer">
                         <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FF2A5F] text-white border-2 border-black rounded-full mb-2">
                             Game Design
                         </span>
-                        <h4 class="font-comic text-lg text-black leading-tight">Lisandro Cienfuegos</h4>
+                        <h4 class="font-comic text-base text-black leading-tight">Lisandro Cienfuegos</h4>
 
-                        <div class="team-details">
-                            <div class="overflow-hidden">
-                                <div class="border-t-2 border-dashed border-black/20 pt-4">
-                                    <p data-i18n="member3_role" class="text-sm font-bold text-[#FF2A5F] mb-2">Game Designer / QA</p>
-                                    <p data-i18n="member3_bio" class="text-sm text-slate-800 font-medium mb-4">
-                                        Diseño de mecánicas, balance, pruebas de calidad y experiencia de usuario.
-                                    </p>
-                                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                                        <a href="https://linktr.ee/LisandroCienfuegosGramajo" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FF2A5F] hover:text-white text-black border-2 border-black rounded-lg transition">Portfolio</a>
-                                        <a href="https://www.linkedin.com/in/lisandro-cienfuegos-3537a6295/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#FF2A5F] hover:text-white text-black border-2 border-black rounded-lg transition">LinkedIn</a>
-                                    </div>
-                                </div>
+                        <div class="team-data hidden">
+                            <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FF2A5F] text-white border-2 border-black rounded-full mb-2">Game Design</span>
+                            <h4 class="font-comic text-2xl text-black mb-1">Lisandro Cienfuegos</h4>
+                            <p data-i18n="member3_role" class="text-sm font-bold text-[#FF2A5F] mb-3">Game Designer / QA</p>
+                            <p data-i18n="member3_bio" class="text-base text-slate-800 font-medium mb-5">
+                                Diseño de mecánicas, balance, pruebas de calidad y experiencia de usuario.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                                <a href="https://linktr.ee/LisandroCienfuegosGramajo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FF2A5F] hover:text-white text-black border-2 border-black rounded-lg transition">Portfolio</a>
+                                <a href="https://www.linkedin.com/in/lisandro-cienfuegos-3537a6295/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#FF2A5F] hover:text-white text-black border-2 border-black rounded-lg transition">LinkedIn</a>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Miembro 4: Gabriel -->
-                <div class="team-slot">
-                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-5 comic-shadow text-center cursor-pointer">
+                    <!-- Miembro 4: Gabriel -->
+                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-4 comic-shadow text-center cursor-pointer">
                         <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#A3E635] text-black border-2 border-black rounded-full mb-2">
                             Música / VFX
                         </span>
-                        <h4 class="font-comic text-lg text-black leading-tight">Gabriel</h4>
+                        <h4 class="font-comic text-base text-black leading-tight">Gabriel</h4>
 
-                        <div class="team-details">
-                            <div class="overflow-hidden">
-                                <div class="border-t-2 border-dashed border-black/20 pt-4">
-                                    <p data-i18n="member4_role" class="text-sm font-bold text-[#FF2A5F] mb-2">Compositor Musical / VFX</p>
-                                    <p data-i18n="member4_bio" class="text-sm text-slate-800 font-medium mb-4">
-                                        Creación de música y VFX de óptima calidad.
-                                    </p>
-                                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                                        <a href="https://on.soundcloud.com/710rxs19C6DNBfklho" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#A3E635] text-black border-2 border-black rounded-lg transition">SoundCloud</a>
-                                    </div>
-                                </div>
+                        <div class="team-data hidden">
+                            <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#A3E635] text-black border-2 border-black rounded-full mb-2">Música / VFX</span>
+                            <h4 class="font-comic text-2xl text-black mb-1">Gabriel</h4>
+                            <p data-i18n="member4_role" class="text-sm font-bold text-[#FF2A5F] mb-3">Compositor Musical / VFX</p>
+                            <p data-i18n="member4_bio" class="text-base text-slate-800 font-medium mb-5">
+                                Creación de música y VFX de óptima calidad.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                                <a href="https://on.soundcloud.com/710rxs19C6DNBfklho" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#A3E635] text-black border-2 border-black rounded-lg transition">SoundCloud</a>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Miembro 5: Nuevo Integrante -->
-                <div class="team-slot">
-                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-5 comic-shadow text-center cursor-pointer">
+                    <!-- Miembro 5: Nuevo Integrante -->
+                    <div class="team-card bg-white border-[3px] border-black rounded-3xl p-4 comic-shadow text-center cursor-pointer">
                         <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#C084FC] text-black border-2 border-black rounded-full mb-2">
                             Rol / Área
                         </span>
-                        <h4 class="font-comic text-lg text-black leading-tight">Nuevo Miembro</h4>
+                        <h4 class="font-comic text-base text-black leading-tight">Nuevo Miembro</h4>
 
-                        <div class="team-details">
-                            <div class="overflow-hidden">
-                                <div class="border-t-2 border-dashed border-black/20 pt-4">
-                                    <p data-i18n="member5_role" class="text-sm font-bold text-[#FF2A5F] mb-2">Especialidad del integrante</p>
-                                    <p data-i18n="member5_bio" class="text-sm text-slate-800 font-medium mb-4">
-                                        Breve descripción de lo que aporta este integrante al equipo de JBR Studio.
-                                    </p>
-                                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                                        <a href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#C084FC] text-black border-2 border-black rounded-lg transition">Portfolio</a>
-                                        <a href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#F2E8CF] hover:bg-[#C084FC] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
-                                    </div>
-                                </div>
+                        <div class="team-data hidden">
+                            <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#C084FC] text-black border-2 border-black rounded-full mb-2">Rol / Área</span>
+                            <h4 class="font-comic text-2xl text-black mb-1">Nuevo Miembro</h4>
+                            <p data-i18n="member5_role" class="text-sm font-bold text-[#FF2A5F] mb-3">Especialidad del integrante</p>
+                            <p data-i18n="member5_bio" class="text-base text-slate-800 font-medium mb-5">
+                                Breve descripción de lo que aporta este integrante al equipo de JBR Studio.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#C084FC] text-black border-2 border-black rounded-lg transition">Portfolio</a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#F2E8CF] hover:bg-[#C084FC] text-black border-2 border-black rounded-lg transition">LinkedIn</a>
                             </div>
                         </div>
                     </div>
+
                 </div>
+            </div>
 
             </div>
         </section>
@@ -784,40 +756,56 @@
         });
     </script>
     <script>
-        const teamGrid = document.getElementById("team-grid");
-        const teamSlots = document.querySelectorAll(".team-slot");
+        const teamContainer = document.getElementById("team-container");
+        const teamRow = document.getElementById("team-row");
+        const teamCards = document.querySelectorAll(".team-card");
+        const spotlightWrapper = document.getElementById("team-spotlight-wrapper");
+        const spotlightCard = document.getElementById("team-spotlight-card");
+        let activeCard = null;
 
-        function setActiveMember(targetSlot) {
-            teamSlots.forEach(slot => slot.classList.remove("is-active"));
-            if (targetSlot) {
-                targetSlot.classList.add("is-active");
-                teamGrid.classList.add("has-active");
-            } else {
-                teamGrid.classList.remove("has-active");
-            }
+        function openMember(card) {
+            if (activeCard === card) return;
+            activeCard = card;
+
+            teamCards.forEach(c => c.classList.remove("is-selected"));
+            card.classList.add("is-selected");
+            teamRow.classList.add("has-selected");
+
+            spotlightCard.innerHTML = card.querySelector(".team-data").innerHTML;
+            spotlightCard.classList.remove("spotlight-swap");
+            void spotlightCard.offsetWidth; // Reinicia la micro-animación al cambiar de miembro
+            spotlightCard.classList.add("spotlight-swap");
+
+            spotlightWrapper.classList.add("is-open");
         }
 
-        teamSlots.forEach(slot => {
-            // En PC: se activa al pasar el cursor
-            slot.addEventListener("mouseenter", () => {
+        function closeMember() {
+            activeCard = null;
+            teamCards.forEach(c => c.classList.remove("is-selected"));
+            teamRow.classList.remove("has-selected");
+            spotlightWrapper.classList.remove("is-open");
+        }
+
+        teamCards.forEach(card => {
+            card.addEventListener("mouseenter", () => {
                 if (window.matchMedia("(hover: hover)").matches) {
-                    setActiveMember(slot);
+                    openMember(card);
                 }
             });
 
-            // En celular (o al hacer clic): abre/cierra sin bloquear enlaces
-            slot.addEventListener("click", (e) => {
-                if (!e.target.closest("a")) {
-                    const isAlreadyActive = slot.classList.contains("is-active");
-                    setActiveMember(isAlreadyActive ? null : slot);
+            card.addEventListener("click", () => {
+                if (activeCard === card) {
+                    closeMember();
+                } else {
+                    openMember(card);
                 }
             });
         });
 
-        // Al sacar el cursor del bloque completo, vuelven a la fila horizontal
-        teamGrid.addEventListener("mouseleave", () => {
+        // Se cierra suavemente recién cuando sacas el cursor del bloque entero
+        teamContainer.addEventListener("mouseleave", () => {
             if (window.matchMedia("(hover: hover)").matches) {
-                setActiveMember(null);
+                closeMember();
             }
         });
     </script>
