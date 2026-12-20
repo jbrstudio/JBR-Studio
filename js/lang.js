@@ -45,6 +45,10 @@ const translations = {
         proj3_desc: "Breve descripción del proyecto, herramientas utilizadas y resultado final.",
         proj_link: "Ver proyecto →",
         footer_rights: "© 2026 Todos los derechos reservados."
+        about_title: "¿Quiénes somos?",
+        about_desc: "Somos un estudio independiente apasionado por crear videojuegos con personalidad propia. Combinamos programación, arte, diseño y música para transformar ideas locas en experiencias jugables divertidas, pulidas y hechas con mucho cariño — sin burocracia ni poses corporativas.",
+        member5_role: "Especialidad del integrante",
+        member5_bio: "Breve descripción de lo que aporta este integrante al equipo de JBR Studio.",
     },
     en: {
         nav_services: "Services",
@@ -92,6 +96,10 @@ const translations = {
         proj3_desc: "Brief description of the project, tools used, and final result.",
         proj_link: "View project →",
         footer_rights: "© 2026 All rights reserved."
+        about_title: "Who are we?",
+        about_desc: "We are an independent studio passionate about crafting video games with a personality of their own. We combine programming, art, design, and music to turn wild ideas into fun, polished playable experiences — no corporate nonsense.",
+        member5_role: "Member specialty",
+        member5_bio: "Short description of what this member brings to the JBR Studio team.",
     }
 };
 
