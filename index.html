@@ -96,56 +96,69 @@
             border-radius: 18px;
             box-shadow: 0 0 0 20px #111827;
         }
+        /* Burbujas flotantes del portafolio (suavizado con CSS Grid) */
         @keyframes bubbleFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -6px; }
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            transition: grid-template-columns 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .portfolio-card {
-            width: 100%;
-            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+            min-width: 0;
             animation: bubbleFloat 4.5s ease-in-out infinite;
+            transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.4s ease,
+                        box-shadow 0.4s ease;
         }
-        /* Flotan desfasadas para que no se muevan igual */
         .portfolio-card:nth-child(2) {
             animation-delay: -2.2s;
         }
         .portfolio-card:hover,
         .portfolio-card.is-open {
-            animation-play-state: paused;
+            scale: 1.02;
             box-shadow: 8px 8px 0px #000000;
         }
 
-        /* Despliegue suave de la info extra */
+        /* Despliegue suave de la info extra (fade-in con leve retraso al abrir) */
         .card-details {
             display: grid;
             grid-template-rows: 0fr;
             opacity: 0;
-            transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin-top 0.35s ease;
+            margin-top: 0;
+            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.2s ease;
         }
         .portfolio-card:hover .card-details,
         .portfolio-card.is-open .card-details {
             grid-template-rows: 1fr;
             opacity: 1;
             margin-top: 1.25rem;
+            transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.35s ease 0.12s;
         }
 
-        /* En PC: lado a lado y al agrandarse empuja a la otra hacia abajo */
+        /* En PC: se deslizan suavemente sin saltos de renglón */
         @media (min-width: 768px) {
-            .portfolio-card {
-                width: calc(50% - 12px);
+            .portfolio-grid {
+                grid-template-columns: 1fr 1fr;
             }
-            .portfolio-card:hover,
-            .portfolio-card.is-open {
-                width: 100%;
+            .portfolio-grid:has(.portfolio-card:nth-child(1):hover),
+            .portfolio-grid:has(.portfolio-card:nth-child(1).is-open) {
+                grid-template-columns: 1.7fr 1fr;
             }
-            /* Mantiene la tarjeta derecha bajo el cursor mientras empuja la izquierda abajo */
             .portfolio-grid:has(.portfolio-card:nth-child(2):hover),
             .portfolio-grid:has(.portfolio-card:nth-child(2).is-open) {
-                flex-direction: row-reverse;
+                grid-template-columns: 1fr 1.7fr;
             }
-            .portfolio-card:nth-child(2):hover,
-            .portfolio-card:nth-child(2).is-open {
-                order: -1;
+            /* Atenúa y achica sutilmente la burbuja que no estás mirando */
+            .portfolio-grid:has(.portfolio-card:hover) .portfolio-card:not(:hover) {
+                opacity: 0.78;
+                scale: 0.97;
             }
         }
     </style>
@@ -252,7 +265,7 @@
             </div>
 
             <!-- Contenedor de burbujas -->
-            <div class="portfolio-grid flex flex-wrap items-start gap-6 max-w-3xl mx-auto">
+            <div class="portfolio-grid items-start gap-6 max-w-4xl mx-auto">
                 
                 <!-- Proyecto 1 -->
                 <div class="portfolio-card bg-white border-[3px] border-black rounded-[2rem] p-5 comic-shadow cursor-pointer">
@@ -261,10 +274,10 @@
                         <img src="assets/img/proyecto1.webp" alt="Proyecto 1" class="w-20 h-20 rounded-2xl border-2 border-black object-cover shrink-0 bg-slate-200">
                         <div class="text-left">
                             <span class="inline-block px-3 py-0.5 text-xs font-bold bg-[#FFE600] text-black border-2 border-black rounded-full mb-1.5">
-                                Shooter 3D
+                                Survival
                             </span>
                             <h3 data-i18n="proj1_title" class="font-comic text-xl text-black leading-tight">
-                                Nombre del Proyecto 1
+                                Caronte
                             </h3>
                         </div>
                     </div>
