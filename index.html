@@ -32,20 +32,19 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #FFFDF5;
+            background-color: #F2E8CF;
             color: #111827;
         }
         .font-comic {
             font-family: 'Archivo Black', sans-serif;
         }
-        /* Sombra dura estilo viñeta de cómic */
         .comic-shadow {
             box-shadow: 5px 5px 0px #000000;
         }
         .comic-shadow-sm {
             box-shadow: 3px 3px 0px #000000;
         }
-        /* Animación de Pop y Salto hacia adelante */
+        /* 1. Entrada Pop y Salto */
         @keyframes popJump {
             0% {
                 opacity: 0;
@@ -66,27 +65,41 @@
         .animate-pop-jump {
             animation: popJump 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+        /* 2. Flotado circular muy sutil (radio de 4px) */
+        @keyframes floatCircle {
+            0%   { transform: translate(0px, -4px); }
+            25%  { transform: translate(4px, 0px); }
+            50%  { transform: translate(0px, 4px); }
+            75%  { transform: translate(-4px, 0px); }
+            100% { transform: translate(0px, -4px); }
+        }
+        .animate-float-circle {
+            animation: floatCircle 5s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="bg-[#FFFDF5] text-slate-900 antialiased selection:bg-[#FFD23F] selection:text-black">
 
     <!-- Navbar fija -->
     <!-- Navbar fija (Desktop + Móvil) -->
-    <header class="fixed top-0 w-full bg-[#FFFDF5]/95 backdrop-blur-md border-b-2 border-black z-50">
+    <body class="bg-[#F2E8CF] text-slate-900 antialiased selection:bg-[#00E5FF] selection:text-black">
+
+    <!-- Navbar fija estilo cómic -->
+    <header class="fixed top-0 w-full bg-[#F2E8CF]/95 backdrop-blur-md border-b-2 border-black z-50">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="font-comic text-xl tracking-tight text-black">
-                JBR<span class="text-[#FF595E]">STUDIO</span>
+                JBR<span class="text-[#FF2A5F]">STUDIO</span>
             </a>
 
             <!-- Enlaces Desktop -->
             <nav class="hidden md:flex gap-8 text-sm font-bold text-black">
-                <a href="#servicios" data-i18n="nav_services" class="hover:text-[#FF595E] transition">Servicios</a>
-                <a href="#portafolio" data-i18n="nav_portfolio" class="hover:text-[#FF595E] transition">Portafolio</a>
-                <a href="#nosotros" data-i18n="nav_about" class="hover:text-[#FF595E] transition">Nosotros</a>
-                <a href="#contacto" data-i18n="nav_contact" class="hover:text-[#FF595E] transition">Contacto</a>
+                <a href="#servicios" data-i18n="nav_services" class="hover:text-[#FF2A5F] transition">Servicios</a>
+                <a href="#portafolio" data-i18n="nav_portfolio" class="hover:text-[#FF2A5F] transition">Portafolio</a>
+                <a href="#nosotros" data-i18n="nav_about" class="hover:text-[#FF2A5F] transition">Nosotros</a>
+                <a href="#contacto" data-i18n="nav_contact" class="hover:text-[#FF2A5F] transition">Contacto</a>
             </nav>
 
-            <!-- Controles derecha: Idioma + Botón Hamburguesa -->
+            <!-- Controles derecha -->
             <div class="flex items-center gap-3">
                 <button id="lang-toggle" class="flex items-center gap-1 px-2 py-1 rounded-full bg-white border-2 border-black comic-shadow-sm hover:translate-y-0.5 transition cursor-pointer" aria-label="Cambiar idioma">
                     <span id="lang-es" class="px-2 py-0.5 text-xs font-extrabold rounded-full transition">ES</span>
@@ -102,7 +115,7 @@
         </div>
 
         <!-- Menú desplegable móvil -->
-        <nav id="mobile-menu" class="hidden md:hidden bg-[#FFD23F] border-b-2 border-black px-6 py-4 space-y-3 text-sm font-bold text-black">
+        <nav id="mobile-menu" class="hidden md:hidden bg-[#FFE600] border-b-2 border-black px-6 py-4 space-y-3 text-sm font-bold text-black">
             <a href="#servicios" data-i18n="nav_services" class="block py-2 hover:underline">Servicios</a>
             <a href="#portafolio" data-i18n="nav_portfolio" class="block py-2 hover:underline">Portafolio</a>
             <a href="#nosotros" data-i18n="nav_about" class="block py-2 hover:underline">Nosotros</a>
@@ -115,11 +128,15 @@
         <!-- Hero con fondo personalizado, blur y contraste -->
         <section class="pt-32 pb-20 px-6 max-w-6xl mx-auto text-center">
             
-            <!-- Título protagonista -->
+            <!-- Capa 1: Animación de entrada (Pop & Jump) -->
             <div class="animate-pop-jump inline-block mb-6">
-                <h1 class="font-comic text-6xl sm:text-7xl md:text-8xl tracking-tight text-black drop-shadow-[6px_6px_0px_#FFD23F]">
-                    JBR <span class="text-[#FF595E]">STUDIO</span>
-                </h1>
+                <!-- Capa 2: Flotado circular continuo y sutil -->
+                <div class="animate-float-circle">
+                    <!-- Capa 3: Agrandado suave al pasar el cursor -->
+                    <h1 class="font-comic text-6xl sm:text-7xl md:text-8xl tracking-tight text-black drop-shadow-[6px_6px_0px_#FFE600] transition-transform duration-300 ease-out hover:scale-105 cursor-default select-none">
+                        JBR <span class="text-[#FF2A5F]">STUDIO</span>
+                    </h1>
+                </div>
             </div>
 
             <p data-i18n="hero_subtitle" class="text-lg md:text-xl font-bold text-slate-800 max-w-2xl mx-auto mb-10">
@@ -129,10 +146,10 @@
             <!-- Aquí irá el Slideshow de GIFs en el próximo paso -->
 
             <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
-                <a href="#contacto" data-i18n="hero_cta" class="px-7 py-3.5 bg-[#FFD23F] hover:bg-[#ffc61a] text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
+                <a href="#contacto" data-i18n="hero_cta" class="px-7 py-3.5 bg-[#FFE600] hover:bg-[#ffea2b] text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
                     Cotizar proyecto
                 </a>
-                <a href="#portafolio" data-i18n="hero_secondary" class="px-7 py-3.5 bg-white hover:bg-slate-100 text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
+                <a href="#portafolio" data-i18n="hero_secondary" class="px-7 py-3.5 bg-[#00E5FF] hover:bg-[#33ecff] text-black font-extrabold rounded-xl border-2 border-black comic-shadow hover:translate-y-0.5 transition">
                     Ver trabajos
                 </a>
             </div>
